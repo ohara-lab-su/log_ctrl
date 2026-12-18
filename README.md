@@ -79,17 +79,12 @@ them as `bytes`.
 
 ## Installation
 
-Install in an environment where `grpc_frame` is available.
-
-``` bash
-python -m pip install .
+```bash
+pip install log-ctrl
 ```
 
-For development, use an editable install:
-
-``` bash
-python -m pip install -e .
-```
+See the [quick start](https://ohara-lab-su.github.io/log_ctrl/en/manual/quickstart.html)
+for gRPC prerequisites and installation from source.
 
 ## Starting LogServer
 
@@ -121,25 +116,16 @@ client = DeviceProxy(
     "log",
     server_ip="127.0.0.1",
     server_port=50060,
-    set_timeout_sec=10.0,
-    async_mode=False,
 )
+log_names = client.log_names()
+print(log_names)
 
-try:
-    log_names = client.log_names()
-    print(log_names)
-
-    if len(log_names) > 0:
-        log_name = log_names[0]
-
-        print(client.dates(log_name))
-
-        if client.exists(log_name):
-            data = client.read(log_name)
-            print(len(data))
-
-finally:
-    client.close()
+if log_names:
+    log_name = log_names[0]
+    print(client.dates(log_name))
+    if client.exists(log_name):
+        data = client.read(log_name)
+        print(len(data))
 ```
 
 The names returned by `log_names()` are not limited to names for which a
@@ -179,13 +165,7 @@ returns `str`.
 
 ## Documentation
 
-Sphinx documentation is available under `docs/`.
-
-- `docs/index.md`
-- `docs/quickstart.md`
-- `docs/usage.md`
-- `docs/rotation.md`
-- `docs/architecture.md`
+[Manual and API reference](https://ohara-lab-su.github.io/log_ctrl/en/)
 
 ## License
 

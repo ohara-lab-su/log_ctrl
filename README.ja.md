@@ -75,17 +75,11 @@ cobotta4_server.log
 
 ## インストール
 
-`grpc_frame` を利用可能な環境でインストールします。
-
-``` bash
-python -m pip install .
+```bash
+pip install log-ctrl
 ```
 
-開発時は次のように editable install できます。
-
-``` bash
-python -m pip install -e .
-```
+gRPC の前提条件とソースからの導入方法は[クイックスタート](https://ohara-lab-su.github.io/log_ctrl/ja/manual/quickstart.html)を参照してください。
 
 ## LogServer の起動
 
@@ -117,25 +111,16 @@ client = DeviceProxy(
     "log",
     server_ip="127.0.0.1",
     server_port=50060,
-    set_timeout_sec=10.0,
-    async_mode=False,
 )
+log_names = client.log_names()
+print(log_names)
 
-try:
-    log_names = client.log_names()
-    print(log_names)
-
-    if len(log_names) > 0:
-        log_name = log_names[0]
-
-        print(client.dates(log_name))
-
-        if client.exists(log_name):
-            data = client.read(log_name)
-            print(len(data))
-
-finally:
-    client.close()
+if log_names:
+    log_name = log_names[0]
+    print(client.dates(log_name))
+    if client.exists(log_name):
+        data = client.read(log_name)
+        print(len(data))
 ```
 
 `log_names()` で返される名前は、現在の `<log_name>.log`
@@ -175,13 +160,7 @@ text = client.read(log_name).decode("utf-8")
 
 ## ドキュメント
 
-Sphinx 用文書は `docs/` にあります。
-
-- `docs/index.md`
-- `docs/quickstart.md`
-- `docs/usage.md`
-- `docs/rotation.md`
-- `docs/architecture.md`
+[マニュアルと API リファレンス](https://ohara-lab-su.github.io/log_ctrl/ja/)
 
 ## License
 

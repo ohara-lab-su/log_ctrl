@@ -3,6 +3,27 @@
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/log_ctrl/blob/main/CHANGELOG.md)
 [![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/log_ctrl/blob/main/CHANGELOG.ja.md)
 
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Flog_ctrl-181717?logo=github)](https://github.com/ohara-lab-su/log_ctrl/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/log_ctrl/en/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
+
+## v0.0.5
+
+- On Python 3.7 and later, installing `log-ctrl` also installs
+  `device-proxy-factory>=0.0.1`. Install `grpc_frame` separately for gRPC.
+- The log reader, server and both clients now evaluate annotations at
+  definition time. Log access and public method calls are unchanged.
+- Added documentation, repository and issue links to the package metadata.
+
+## v0.0.4
+
+Organized the manuals and API references by language on GitHub Pages.
+
+## v0.0.2
+
+Standardized the distribution name as `log-ctrl`. The Python import name
+remains `log_ctrl`.
+
 ## v0.0.1
 
 Preparation for publication on PyPI.
