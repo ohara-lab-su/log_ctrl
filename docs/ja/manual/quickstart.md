@@ -1,7 +1,21 @@
 # Quick Start
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://ohara-lab-su.github.io/log_ctrl/en/manual/quickstart.html)  [![ja](https://img.shields.io/badge/lang-ja-blue.svg)](https://ohara-lab-su.github.io/log_ctrl/ja/manual/quickstart.html)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://ohara-lab-su.github.io/log_ctrl/en/manual/quickstart.html)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://ohara-lab-su.github.io/log_ctrl/ja/manual/quickstart.html)
 
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Flog_ctrl-181717?logo=github)](https://github.com/ohara-lab-su/log_ctrl/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/log_ctrl/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
+
+## セットアップ
+
+サーバーとクライアントの両方で、`grpc_frame` を別途用意してください。
+Python 3.7 以上では、`log-ctrl` 0.0.5 の導入時に
+`device-proxy-factory>=0.0.1` もインストールされます。
+Python 3.6 では必須の `xlogger-py` に対応する公開版がないため、PyPI から通常導入できません。
+
+配布版を使う場合は `pip install log-ctrl` を実行します。
+ソースから開発用に導入する場合は、リポジトリ直下で `pip install -e .` を実行します。
 
 ## 1. ログディレクトリを確認する
 
@@ -60,8 +74,6 @@ client = DeviceProxy(
     "log",
     server_ip="127.0.0.1",
     server_port=50060,
-    set_timeout_sec=10.0,
-    async_mode=False,
 )
 ```
 
@@ -156,19 +168,4 @@ print(files)
 data = client.read_raw(
     "cobotta4_server.log.2026-04-06"
 )
-```
-
-## 9. 終了する
-
-``` python
-client.close()
-```
-
-通常は `try` / `finally` で確実に閉じます。
-
-``` python
-try:
-    print(client.log_names())
-finally:
-    client.close()
 ```

@@ -3,6 +3,26 @@
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/log_ctrl/blob/main/CHANGELOG.md)
 [![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/log_ctrl/blob/main/CHANGELOG.ja.md)
 
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Flog_ctrl-181717?logo=github)](https://github.com/ohara-lab-su/log_ctrl/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/log_ctrl/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
+
+## v0.0.5
+
+- Python 3.7 以上では、インストール時に `device-proxy-factory>=0.0.1` が追加されます。
+  gRPC 通信には引き続き別途 `grpc_frame` が必要です。
+- ログ本体、サーバー、同期・非同期クライアントで型注釈を定義時に評価するようにしました。
+  ログの読み取り方法と公開メソッドの呼び出し方は変わりません。
+- 配布情報にマニュアル、リポジトリ、問題報告先へのリンクを追加しました。
+
+## v0.0.4
+
+日英のマニュアルと API リファレンスを GitHub Pages で言語別に公開する構成にしました。
+
+## v0.0.2
+
+配布名を `log-ctrl` に統一しました。Python の import 名は `log_ctrl` のままです。
+
 ## v0.0.1
 
 PyPI 公開準備。
