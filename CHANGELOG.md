@@ -14,6 +14,10 @@
   pyproject.toml.
   <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
 
+- Added a type update entry point for the shared Factory using the existing
+  device registration. Run `install-pyi.py` as a module or directly.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.0.5
 
 - On Python 3.7 and later, installing `log-ctrl` also installs
