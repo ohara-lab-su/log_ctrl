@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "log-ctrl"
-version = "0.0.5"
+version = "0.0.6"
 
 description = "gRPC-based remote log access for Python device systems using x_logger rotating log files."
 readme = "README.md"
@@ -26,10 +26,11 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-# grpc_frame is an external project used directly by this package.
-# Add it here only when its installable distribution name/source is fixed.
 dependencies = [
-    "device-proxy-factory>=0.0.1; python_version >= '3.7'",
+    # modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
+    "importlib-metadata>=4.0; python_version < '3.8'",
+    "device-proxy-factory>=0.0.2; python_version >= '3.7'",
+    "grpc-frame>=0.6.3; python_version >= '3.7'",
     "xlogger-py"
 ]
 
