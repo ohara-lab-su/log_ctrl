@@ -8,3 +8,4 @@ dist/
 # sphinx_docs/_build/
 sphinx_docs/soruce/
 sphinx_docs/locales/
+/update_*.sh
