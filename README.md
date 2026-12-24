@@ -170,3 +170,7 @@ returns `str`.
 ## License
 
 See `LICENSE`.
+
+## Author
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
